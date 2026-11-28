@@ -2192,7 +2192,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
     ].join(' ');
 
     const entityIcon = attrs.icon || this.config.custom_icon || 'mdi:devices';
-    const entityName = this.config.custom_name || attrs.friendly_name;
+    const entityName = this.config.custom_name || attrs.friendly_name?.trim().replace(/^\S+\s+/, '');
     const showPower = this.config.show_power !== 'false';
     return html` 
       <div class="card" style=" width: ${this.width};
@@ -2547,7 +2547,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
     return renderUnits.map(unit => {
         const { item, entity, domain, selectOption } = unit;
         const buttonEntityId = item.entity;
-        const friendlyName = entity ? (entity.attributes.friendly_name || '') : '';
+        const friendlyName = entity ? (entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '') : '';
         const displayName = (item.custom_name || friendlyName).slice(0, 4);
         const mode = item.mode || 'button';
 
@@ -3018,7 +3018,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
           if (!entity) return html``;
           
           const domain = buttonEntityId.split('.')[0];
-          const friendlyName = entity.attributes.friendly_name || '';
+          const friendlyName = entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '';
           const displayName = (customName || friendlyName).slice(0, 4);
           let displayValue = entity.state.slice(0, 4);
           const displayValueColor = displayValue === '低' ? 'red' : fgColor;
@@ -3405,7 +3405,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
       const result = {}; const all = Array.isArray(data) ? data : [];
       for (const eh of all) {
         if (!eh || eh.length === 0) continue; const eId = eh[0].entity_id; if (!eId) continue;
-        const so = this.hass.states[eId]; const fn = so?.attributes?.friendly_name || eId;
+        const so = this.hass.states[eId]; const fn = so?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const raw = eh.filter(e => e && e.last_changed).sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
         const entries = [];
         for (const e of raw) { const l = entries[entries.length-1]; const cr = (e.state||'').trim(); const lr = l ? (l.state||'').trim() : null; if (l && lr === cr) entries[entries.length-1] = e; else entries.push(e); }
@@ -3422,7 +3422,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
     const histEntityIds = this._getHistoryEntityIds();
     const ent = this.hass?.states?.[this.config.entity];
     const firstHistEnt = histEntityIds.length > 0 ? this.hass?.states?.[histEntityIds[0]] : null;
-    const roomName = (histEntityIds.length === 1 ? firstHistEnt?.attributes?.friendly_name || histEntityIds[0] : ent?.attributes?.friendly_name || this.config.entity) || '设备';
+    const roomName = (histEntityIds.length === 1 ? firstHistEnt?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || histEntityIds[0] : ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity) || '设备';
     const textColor = isDark ? '#fff' : '#333'; const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888'; const btnBg = isDark ? '#444' : '#f0f0f0';
     const btnIconColor = isDark ? '#ccc' : '#666';
@@ -3469,7 +3469,7 @@ class XiaoshiPhoneOtherCard extends LitElement {
 
       for (const eId of histEntityIds) {
         const so2 = this.hass.states[eId];
-        const eName = so2?.attributes?.friendly_name || eId;
+        const eName = so2?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const chip = this._buildFilterChip(eName, eId, chipBg, chipActiveBg, chipActiveColor, isDark, 'entity');
 chip.addEventListener('click', () => {
             this._handleClick();
@@ -3639,7 +3639,7 @@ chip.addEventListener('click', () => {
     chips.forEach(chip=>{const label=chip.textContent;
       if(mode==='entity'){
         const isActive=(label==='全部'&&activeEntity==='')||(label!=='全部'&&activeEntity!=='');
-        if(isActive&&chip.textContent===(activeEntity?(this.hass?.states[activeEntity]?.attributes?.friendly_name||activeEntity):'全部')){
+        if(isActive&&chip.textContent===(activeEntity?(this.hass?.states[activeEntity]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '')||activeEntity):'全部')){
           chip.style.background=activeBg;chip.style.color=activeColor;
         }else{chip.style.background=chipBg;chip.style.color=isDark?'#ccc':'#555';}
       }else{

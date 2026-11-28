@@ -1636,7 +1636,7 @@ class XiaoshiWeatherPadCard extends XiaoshiWeatherBase {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || stateObj?.attributes?.city || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || stateObj?.attributes?.city || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -1670,7 +1670,7 @@ class XiaoshiWeatherPadCard extends XiaoshiWeatherBase {
     const theme = this._evaluateTheme();
     const isDark = theme !== 'light';
     const ent = this.hass?.states?.[this.config.entity];
-    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name || this.config.entity || '天气';
+    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '天气';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -2961,7 +2961,7 @@ class XiaoshiHourlyWeatherCard extends XiaoshiWeatherBase {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || stateObj?.attributes?.city || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || stateObj?.attributes?.city || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -2995,7 +2995,7 @@ class XiaoshiHourlyWeatherCard extends XiaoshiWeatherBase {
     const theme = this._evaluateTheme();
     const isDark = theme !== 'light';
     const ent = this.hass?.states?.[this.config.entity];
-    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name || this.config.entity || '天气';
+    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '天气';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -3419,7 +3419,7 @@ class XiaoshiWarningWeatherCard extends XiaoshiWeatherBase {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || stateObj?.attributes?.city || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || stateObj?.attributes?.city || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -3453,7 +3453,7 @@ class XiaoshiWarningWeatherCard extends XiaoshiWeatherBase {
     const theme = this._evaluateTheme();
     const isDark = theme !== 'light';
     const ent = this.hass?.states?.[this.config.entity];
-    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name || this.config.entity || '天气';
+    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '天气';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -3899,7 +3899,7 @@ class XiaoshiAqiWeatherCard extends XiaoshiWeatherBase {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || stateObj?.attributes?.city || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || stateObj?.attributes?.city || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -3933,7 +3933,7 @@ class XiaoshiAqiWeatherCard extends XiaoshiWeatherBase {
     const theme = this._evaluateTheme();
     const isDark = theme !== 'light';
     const ent = this.hass?.states?.[this.config.entity];
-    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name || this.config.entity || '天气';
+    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '天气';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -4339,7 +4339,7 @@ class XiaoshiIndicesWeatherCard extends XiaoshiWeatherBase {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || stateObj?.attributes?.city || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || stateObj?.attributes?.city || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -4373,7 +4373,7 @@ class XiaoshiIndicesWeatherCard extends XiaoshiWeatherBase {
     const theme = this._evaluateTheme();
     const isDark = theme !== 'light';
     const ent = this.hass?.states?.[this.config.entity];
-    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name || this.config.entity || '天气';
+    const cityName = ent?.attributes?.city || ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '天气';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';

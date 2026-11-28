@@ -516,7 +516,7 @@ class XiaoshiButton extends LitElement {
     if (typeof text !== 'string') return text;
     if (this.hass && this.hass.states[text]) {
       const state = this.hass.states[text];
-      const friendlyName = state.attributes?.friendly_name || '';
+      const friendlyName = state.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '';
       const unit = state.attributes?.unit_of_measurement || '';
       return `${state.state}${unit ? ' ' + unit : ''}`;
     }

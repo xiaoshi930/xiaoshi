@@ -1274,7 +1274,7 @@ class XiaoshiPhonePurifierCard extends LitElement {
           <ha-icon icon="mdi:chart-box-outline" style="--mdc-icon-size: 20px; color: ${fgColor};"></ha-icon>
         </div>
             <div class="content-container">
-                <div class="name-area">${attrs.friendly_name}</div>
+                <div class="name-area">${attrs.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                 <div class="status-area" style="color: ${fgColor}">${translatedState}：
                     <div class="purifier-adjust-container">
                         <div class="purifier-display">${this._renderEnvironmentData()}</div>
@@ -1515,7 +1515,7 @@ class XiaoshiPhonePurifierCard extends LitElement {
           if (!entity) return html``;
           
           const domain = buttonEntityId.split('.')[0];
-          const friendlyName = entity.attributes.friendly_name || '';
+          const friendlyName = entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '';
           const displayName = friendlyName.slice(0, 4);
           let displayValue = entity.state.slice(0, 4);
           const displayValueColor = displayValue === '真' ? 'red' : fgColor;
@@ -2064,7 +2064,7 @@ class XiaoshiPhonePurifierCard extends LitElement {
         if (!eh || eh.length === 0) continue;
         const eId = eh[0].entity_id; if (!eId) continue;
         const so = this.hass.states[eId];
-        const fn = so?.attributes?.friendly_name || eId;
+        const fn = so?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const raw = eh.filter(e => e && e.last_changed).sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
         const entries = [];
         for (const e of raw) {
@@ -2085,7 +2085,7 @@ class XiaoshiPhonePurifierCard extends LitElement {
     const theme = this._evaluateTheme();
     const isDark = theme === 'dark';
     const ent = this.hass?.states?.[this.config.entity];
-    const roomName = ent?.attributes?.friendly_name || this.config.entity || '净化器';
+    const roomName = ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '净化器';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';

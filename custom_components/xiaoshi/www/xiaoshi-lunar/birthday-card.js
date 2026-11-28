@@ -818,7 +818,7 @@ class XiaoshiBirthdayCard extends LitElement {
                     <div class="device-item" @click=${() => this._handleEntityClick(birthdayData)}>
                       <div class="device-left">
                         <ha-icon class="device-icon" icon="${birthdayData.icon}"></ha-icon>
-                        <div class="device-name">${birthdayData.friendly_name}</div>
+                        <div class="device-name">${birthdayData.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                       </div>
                       <div class="device-value ${isWarning ? 'warning' : ''}">
                         ${isToday ? '今天' : birthdayData.value}

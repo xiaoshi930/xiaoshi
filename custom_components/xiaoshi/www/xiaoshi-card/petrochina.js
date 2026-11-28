@@ -290,7 +290,7 @@ const PetroChinaBaseMixin = (superClass) => class extends superClass {
 
         oilPriceData.push({
           entity_id: entityId,
-          friendly_name: attributes.friendly_name || entityId,
+          friendly_name: attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId,
           province: attributes.省份 || '未知省份',
           diesel: attributes.柴油 || 0,
           gasoline89: attributes['89#汽油'] || 0,

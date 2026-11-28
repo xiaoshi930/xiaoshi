@@ -386,7 +386,7 @@ class XiaoshiCoverCard extends LitElement {
 
         const state = ent.state;
         const pos = ent.attributes?.current_position ?? 0;
-        const fname = ent.attributes?.friendly_name || '-';
+        const fname = ent.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '-';
         const theme = this._evaluateTheme();
         const dark = theme === 'dark';
         const fg = dark ? 'rgb(255,255,255)' : 'rgb(50,50,50)';
@@ -678,7 +678,7 @@ class XiaoshiCoverCard extends LitElement {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -713,7 +713,7 @@ class XiaoshiCoverCard extends LitElement {
     const theme = this._evaluateTheme();
     const isDark = theme === 'dark';
     const ent = this.hass?.states?.[this.config.entity];
-    const roomName = ent?.attributes?.friendly_name || this.config.entity || '窗帘';
+    const roomName = ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '窗帘';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';

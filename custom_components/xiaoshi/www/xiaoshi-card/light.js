@@ -533,7 +533,7 @@ class XiaoshiLghtCard extends LitElement {
       return html`
         <div class="light-row" style="background: ${bgColor};">
           <div class="light-name-group">
-            <span class="light-name" style="color: ${textColor}">${attributes.friendly_name || entity}</span>
+            <span class="light-name" style="color: ${textColor}">${attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entity}</span>
             <div class="scene-mode-button"
               style="color: ${isDark ? '#FFF' : '#333'}"
               @click=${() => this._toggleSceneMode(entity)}>
@@ -551,7 +551,7 @@ class XiaoshiLghtCard extends LitElement {
     return html`
       <div class="light-row" style="background: ${bgColor};">
         <div class="light-name-group">
-          <span class="light-name" style="color: ${textColor}">${attributes.friendly_name || entity}</span>
+          <span class="light-name" style="color: ${textColor}">${attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entity}</span>
           ${canShowScene ? html`
             <div class="scene-mode-button"
               style="color: ${isDark ? '#FFF' : '#333'}"
@@ -784,7 +784,7 @@ class XiaoshiLghtCard extends LitElement {
         const entityId = entityHistory[0].entity_id;
         if (!entityId) continue;
         const stateObj = this.hass.states[entityId];
-        const friendlyName = stateObj?.attributes?.friendly_name || entityId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
         // Filter, sort, and deduplicate consecutive same-state entries
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
@@ -892,7 +892,7 @@ class XiaoshiLghtCard extends LitElement {
 
       for (const entity of this.config.entities) {
         const stateObj = this.hass.states[entity];
-        const name = stateObj?.attributes?.friendly_name || entity;
+        const name = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entity;
         const chip = this._buildFilterChip(name, entity, chipBg, chipActiveBg, chipActiveColor, isDark);
         chip.addEventListener('click', () => {
           this._handleClick();
@@ -1200,7 +1200,7 @@ class XiaoshiLghtCard extends LitElement {
         }
       } else {
         const isActive = (label === '全部' && activeEntity === '') || (label !== '全部' && activeEntity !== '');
-        if (isActive && chip.textContent === (activeEntity ? (this.hass?.states[activeEntity]?.attributes?.friendly_name || activeEntity) : '全部')) {
+        if (isActive && chip.textContent === (activeEntity ? (this.hass?.states[activeEntity]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || activeEntity) : '全部')) {
           chip.style.background = activeBg;
           chip.style.color = activeColor;
         } else {

@@ -311,7 +311,7 @@ class XiaoshiPVECard extends LitElement {
             // 第三重校验：按单位识别温度
             if (ekey === 'unknown' && stateObj.attributes.unit_of_measurement === '°C') {
                 const id = (regEntry?.unique_id || entityId).toLowerCase();
-                const name = (stateObj.attributes.friendly_name || '').toLowerCase();
+                const name = (stateObj.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '').toLowerCase();
                 const combined = id + '_' + name;
                 if (combined.includes('nvme')) ekey = KEY_NVME_TEMP;
                 else if (combined.includes('motherboard') || combined.includes('主板')) ekey = KEY_MB_TEMP;
@@ -327,8 +327,8 @@ class XiaoshiPVECard extends LitElement {
                 else if (uid2.includes('disk')) ekey = KEY_DISK_USAGE;
             }
             // 第五重：按友好名称识别
-            if (ekey === 'unknown' && stateObj.attributes.friendly_name) {
-                const fn = stateObj.attributes.friendly_name;
+            if (ekey === 'unknown' && stateObj.attributes.friendly_name?.trim().replace(/^\S+\s+/, '')) {
+                const fn = stateObj.attributes.friendly_name?.trim().replace(/^\S+\s+/, '');
                 if (fn.includes('温度')) {
                     if (fn.includes('NVMe') || fn.includes('nvme')) ekey = KEY_NVME_TEMP;
                     else if (fn.includes('主板')) ekey = KEY_MB_TEMP;
@@ -351,7 +351,7 @@ class XiaoshiPVECard extends LitElement {
 
             result.push({
                 entity_id: entityId,
-                name: stateObj.attributes.friendly_name || entityId,
+                name: stateObj.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId,
                 domain: entityId.split('.')[0],
                 device_id: deviceId,
                 device_name: deviceName || '未知设备',

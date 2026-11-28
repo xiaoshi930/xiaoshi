@@ -775,7 +775,7 @@ class XiaoshiStateGridButton extends LitElement {
         if (!entity) continue;
         let value = entity.state;
         let unit = entity.attributes?.unit_of_measurement || '';
-        let friendlyName = entity.attributes?.friendly_name || entityId;
+        let friendlyName = entity.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
         let icon = entity.attributes?.icon || uc.defaultIcon;
         let warningThreshold = undefined;
         if (entityConfig.overrides) {
@@ -1039,7 +1039,7 @@ class XiaoshiStateGridButton extends LitElement {
       let balanceEntityId = null;
       if (this._balanceData && this._balanceData.length > 0) {
         for (const item of this._balanceData) {
-          const name = (item.friendly_name || '').toLowerCase();
+          const name = (item.friendly_name?.trim().replace(/^\S+\s+/, '') || '').toLowerCase();
           if (name.includes('余额') || name.includes('费余') || name.includes('balance')) {
             balanceValue = item.value;
             balanceEntityId = item.entity_id;
@@ -2493,7 +2493,7 @@ class  XiaoshiStateGridInfo extends LitElement {
         
         let value = entity.state;
         let unit = entityConfig.unit || entity.attributes.unit_of_measurement || '';
-        let friendlyName = entityConfig.name || entity.attributes.friendly_name || entity.entity_id;
+        let friendlyName = entityConfig.name || entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entity.entity_id;
         let icon = entityConfig.icon || entity.attributes.icon || 'mdi:help-circle';
         let warning = entityConfig.warning || '';
         
@@ -4203,7 +4203,7 @@ class  XiaoshiStateGridInfo extends LitElement {
                         <div class="balance-device-item ${isSelected ? 'selected' : ''}" @click=${() => this._handleBalanceEntityClick(balanceData)}>
                           <div class="balance-device-left">
                             <ha-icon class="balance-device-icon" icon="${balanceData.icon}"></ha-icon>
-                            <div class="balance-device-name">${balanceData.friendly_name}</div>
+                            <div class="balance-device-name">${balanceData.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                           </div>
                           <div class="balance-device-value ${isWarning ? 'warning' : ''}">
                             ${balanceData.value}

@@ -353,7 +353,7 @@ const ChartBaseMixin = (superClass) => class extends superClass {
     const cfg = this._getEntityConfig(entityId);
     if (cfg && cfg.name) return cfg.name;
     if (!this.hass) return entityId;
-    return this.hass.states[entityId]?.attributes?.friendly_name || entityId;
+    return this.hass.states[entityId]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
   }
 
   _getEntityConfig(entityId) {
@@ -1447,7 +1447,7 @@ class XiaoshChartButton extends ChartBaseMixin(LitElement) {
       const unit = (stateObj?.attributes?.unit_of_measurement || '').toLowerCase();
       const deviceClass = (stateObj?.attributes?.device_class || '').toLowerCase();
       const entityLower = eid.toLowerCase();
-      const nameLower = (stateObj?.attributes?.friendly_name || '').toLowerCase();
+      const nameLower = (stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '').toLowerCase();
 
       if (unit === '°c' || unit === '°f' || unit === '℃' || unit === '℉') {
         buttonIcon = '🌡️';

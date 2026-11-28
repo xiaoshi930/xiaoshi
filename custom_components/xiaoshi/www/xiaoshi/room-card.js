@@ -1559,7 +1559,7 @@ class XiaoshiRoomCard extends LitElement {
                 const eId = entityHistory[0].entity_id;
                 if (!eId) continue;
                 const stateObj = this.hass.states[eId];
-                const friendlyName = stateObj?.attributes?.friendly_name || eId;
+                const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
                 const rawEntries = entityHistory
                     .filter(entry => entry && entry.last_changed)
                     .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -1594,7 +1594,7 @@ class XiaoshiRoomCard extends LitElement {
         const isDark = theme === 'dark';
         const personEntity = this.config.person;
         const stateObj = this.hass?.states?.[personEntity];
-        const personName = stateObj?.attributes?.friendly_name || personEntity || '人在传感器';
+        const personName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || personEntity || '人在传感器';
         const textColor = isDark ? '#fff' : '#333';
         const bgColor = isDark ? '#2c2c2c' : '#fff';
         const borderColor = isDark ? '#aaa' : '#888';

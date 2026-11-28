@@ -419,7 +419,7 @@ class XiaoshiAvatarCard extends LitElement {
         const state = this.hass.states[entityId];
         if (!state) return null;
         return {
-            name: state.attributes.friendly_name || entityId.split('.').pop(),
+            name: state.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId.split('.').pop(),
             avatar: state.attributes.entity_picture || state.attributes.picture || null,
             state: state.state
         };
@@ -1298,10 +1298,10 @@ class XiaoshiAvatarHistoryCard extends LitElement {
 
     _getPersonName(pc) {
         if (pc.person_entity && this.hass.states[pc.person_entity]) {
-            return this.hass.states[pc.person_entity].attributes.friendly_name || pc.person_entity;
+            return this.hass.states[pc.person_entity].attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || pc.person_entity;
         }
         if (pc.tracker_entity && this.hass.states[pc.tracker_entity]) {
-            return this.hass.states[pc.tracker_entity].attributes.friendly_name || pc.tracker_entity;
+            return this.hass.states[pc.tracker_entity].attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || pc.tracker_entity;
         }
         return pc.tracker_entity || '';
     }
@@ -1503,7 +1503,7 @@ class XiaoshiAvatarHistoryCard extends LitElement {
                 const eid = eh[0].entity_id;
                 if (!eid) continue;
                 const so = this.hass.states[eid];
-                const name = so?.attributes?.friendly_name || eid;
+                const name = so?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eid;
                 result[eid] = {
                     name,
                     entries: eh.filter(e => e && e.last_changed).sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed))
@@ -1662,7 +1662,7 @@ class XiaoshiAvatarHistoryCard extends LitElement {
                 isActive = (label === '24小时' && activePeriod === 24) || (label === '1小时' && activePeriod === 1) || (label === '6小时' && activePeriod === 6) || (label === '3天' && activePeriod === 72) || (label === '7天' && activePeriod === 168) || (label === '10天' && activePeriod === 240);
             } else {
                 isActive = (label === '全部' && activePerson === '') || (label !== '全部' && activePerson !== '');
-                if (isActive && activePerson) { isActive = chip.textContent === (this.hass?.states[activePerson]?.attributes?.friendly_name || activePerson); }
+                if (isActive && activePerson) { isActive = chip.textContent === (this.hass?.states[activePerson]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || activePerson); }
             }
             chip.style.background = isActive ? activeBg : chipBg;
             chip.style.color = isActive ? activeColor : (isDark ? '#ccc' : '#555');

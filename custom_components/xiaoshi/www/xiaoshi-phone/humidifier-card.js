@@ -947,7 +947,7 @@ class XiaoshiPhoneHumidifierCard extends LitElement {
           <ha-icon icon="mdi:chart-box-outline" style="--mdc-icon-size: 20px; color: ${fgColor};"></ha-icon>
         </div>
             <div class="content-container ${hasAvailableModes ? 'has-available-modes' : ''}">
-                <div class="name-area">${attrs.friendly_name}</div>
+                <div class="name-area">${attrs.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                 <div class="status-area" style="color: ${fgColor}">${hasAvailableModes && isOn ? this._translateAvailableModefanyi(attrs.mode, isDehumidifier) : translatedState}：
                     <div class="humidifier-adjust-container">
                         <button class="humidifier-adjust-button" @click=${() => this._adjustHumidifier('down')}>
@@ -1206,7 +1206,7 @@ class XiaoshiPhoneHumidifierCard extends LitElement {
           if (!entity) return html``;
           
           const domain = buttonEntityId.split('.')[0];
-          const friendlyName = entity.attributes.friendly_name || '';
+          const friendlyName = entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '';
           const displayName = friendlyName.slice(0, 4);
           let displayValue = entity.state.slice(0, 4);
           const displayValueColor = displayValue === '真' ? 'red' : fgColor;
@@ -1661,7 +1661,7 @@ class XiaoshiPhoneHumidifierCard extends LitElement {
       const result = {}; const all = Array.isArray(data) ? data : [];
       for (const eh of all) {
         if (!eh || eh.length === 0) continue; const eId = eh[0].entity_id; if (!eId) continue;
-        const so = this.hass.states[eId]; const fn = so?.attributes?.friendly_name || eId;
+        const so = this.hass.states[eId]; const fn = so?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const raw = eh.filter(e => e && e.last_changed).sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
         const entries = [];
         for (const e of raw) { const l = entries[entries.length-1]; const cr = (e.state||'').trim(); const lr = l ? (l.state||'').trim() : null; if (l && lr === cr) entries[entries.length-1] = e; else entries.push(e); }
@@ -1676,7 +1676,7 @@ class XiaoshiPhoneHumidifierCard extends LitElement {
     if (this._historyOverlayEl) return;
     const theme = this._evaluateTheme(); const isDark = theme === 'dark';
     const ent = this.hass?.states?.[this.config.entity];
-    const roomName = ent?.attributes?.friendly_name || this.config.entity || '加湿器';
+    const roomName = ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || this.config.entity || '加湿器';
     const textColor = isDark ? '#fff' : '#333'; const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888'; const btnBg = isDark ? '#444' : '#f0f0f0';
     const btnIconColor = isDark ? '#ccc' : '#666';

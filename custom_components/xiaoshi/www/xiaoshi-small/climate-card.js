@@ -435,7 +435,7 @@ class XiaoshiSmallClimateCard extends LitElement {
                 </div>
             </div>
             <div class="info-area">
-                <div class="name-text">${attrs.friendly_name}</div>
+                <div class="name-text">${attrs.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                 <div class="status-text">${translatedState}${attrs.current_temperature ? ' · ' + attrs.current_temperature + '°C' : ''}</div>
             </div>
             <div class="right-section">

@@ -390,7 +390,7 @@ const TodoBaseMixin = (superClass) => class extends superClass {
         const attributes = entity.attributes;
         todoData.push({
           entity_id: entityId,
-          friendly_name: attributes.friendly_name || entityId,
+          friendly_name: attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId,
           icon: attributes.icon || 'mdi:format-list-checks',
           state: entity.state || '0',
           items: todoItems,
@@ -568,7 +568,7 @@ const TodoBaseMixin = (superClass) => class extends superClass {
     return todoData.map(todo => html`
       <div class="section-divider">
         <div class="section-title">
-          <span>${todo.friendly_name}</span>
+          <span>${todo.friendly_name?.trim().replace(/^\S+\s+/, '')}</span>
           <span class="section-count">${todo.incomplete_count}</span>
         </div>
       </div>
@@ -1237,7 +1237,7 @@ class XiaoshiTodoButton extends TodoBaseMixin(LitElement) {
         const attributes = entity.attributes;
         todoData.push({
           entity_id: entityId,
-          friendly_name: attributes.friendly_name || entityId,
+          friendly_name: attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId,
           icon: attributes.icon || 'mdi:format-list-checks',
           state: entity.state || '0',
           items: todoItems,

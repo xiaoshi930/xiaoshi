@@ -534,7 +534,7 @@ class XiaoshiSmallHumidifierCard extends LitElement {
                 </div>
             </div>
             <div class="info-area">
-                <div class="name-text">${attrs.friendly_name}</div>
+                <div class="name-text">${attrs.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                 <div class="status-text">${translatedState}${currentHumidity ? ' · ' + currentHumidity : ''}</div>
             </div>
             <div class="right-section">

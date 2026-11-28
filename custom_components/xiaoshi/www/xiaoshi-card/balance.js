@@ -420,7 +420,7 @@ const BalanceBaseMixin = (superClass) => class extends superClass {
         } else {
           unit = '';
         }
-        let friendlyName = attributes.friendly_name || entityId;
+        let friendlyName = attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
         let icon = attributes.icon || 'mdi:help-circle';
         let warningThreshold = undefined;
         if (entityConfig.overrides) {
@@ -782,7 +782,7 @@ class XiaoshiBalanceCard extends BalanceBaseMixin(LitElement) {
                     <div class="device-item" @click=${() => this._handleEntityClick(balanceData)}>
                       <div class="device-left">
                         <ha-icon class="device-icon" icon="${balanceData.icon}"></ha-icon>
-                        <div class="device-name">${balanceData.friendly_name}</div>
+                        <div class="device-name">${balanceData.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                       </div>
                       <div class="device-value ${isWarning ? 'warning' : ''}">
                         ${balanceData.value}

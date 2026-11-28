@@ -831,9 +831,9 @@ class XiaoshiPhoneCard extends LitElement {
             .filter(s => s.entity_id.startsWith('person.'))
             .map(s => ({
                 entity_id: s.entity_id,
-                friendly_name: s.attributes.friendly_name || s.entity_id
+                friendly_name: s.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || s.entity_id
             }))
-            .sort((a, b) => a.friendly_name.localeCompare(b.friendly_name));
+            .sort((a, b) => a.friendly_name?.trim().replace(/^\S+\s+/, '').localeCompare(b.friendly_name?.trim().replace(/^\S+\s+/, '')));
     }
 
     _getThemePhoneSelects() {
@@ -842,7 +842,7 @@ class XiaoshiPhoneCard extends LitElement {
             .filter(s => s.entity_id.startsWith('select.theme_phone_'))
             .map(s => ({
                 entity_id: s.entity_id,
-                friendly_name: s.attributes.friendly_name || s.entity_id
+                friendly_name: s.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || s.entity_id
             }))
             .sort((a, b) => a.entity_id.localeCompare(b.entity_id));
     }

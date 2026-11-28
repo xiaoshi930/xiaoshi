@@ -1352,7 +1352,7 @@ class MusicPlayer extends LitElement {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this._hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -1387,7 +1387,7 @@ class MusicPlayer extends LitElement {
     const isDark = theme === 'dark' || theme === 'system';
     const targetEntity = this.xiaomiHomeEntity || this.xiaomiMiotEntity;
     const ent = this._hass?.states?.[targetEntity];
-    const roomName = ent?.attributes?.friendly_name || targetEntity || '音乐播放器';
+    const roomName = ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || targetEntity || '音乐播放器';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -1947,7 +1947,7 @@ chip.addEventListener('click', () => {
             <div 
               class="player-icon ${this.isPlaying ? 'playing' : ''}"
               style="background-image: url('${entityPicture}')"
-              title="${displayState?.attributes?.friendly_name || '音乐播放器'}"
+              title="${displayState?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '音乐播放器'}"
             ></div>
           ` : html`
             <ha-icon 
@@ -1960,7 +1960,7 @@ chip.addEventListener('click', () => {
         <!-- 名称区域 -->
         <div class="name-area">
           <div class="name-label">
-            ${attributes.friendly_name || '音乐播放器'} - ${this.getStateText()}
+            ${attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '音乐播放器'} - ${this.getStateText()}
           </div>
         </div>
 

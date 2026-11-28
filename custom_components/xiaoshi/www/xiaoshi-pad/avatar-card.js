@@ -438,7 +438,7 @@ class XiaoshiAvatarPadCard extends LitElement {
         const state = this.hass.states[entityId];
         if (!state) return null;
         return {
-            name: state.attributes.friendly_name || entityId.split('.').pop(),
+            name: state.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId.split('.').pop(),
             avatar: state.attributes.entity_picture || state.attributes.picture || null,
             state: state.state
         };
@@ -677,7 +677,7 @@ class XiaoshiAvatarPadCard extends LitElement {
             const state = this.hass.states[b.entity];
             const rawValue = state ? state.state : '--';
             const unit = b.unit || (state ? (state.attributes.unit_of_measurement || '') : '') || '';
-            const name = b.name || (state ? (state.attributes.friendly_name || '') : '') || b.entity.split('.').pop();
+            const name = b.name || (state ? (state.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '') : '') || b.entity.split('.').pop();
             const precision = b.precision != null && b.precision !== '' ? Number(b.precision) : 1;
             const warning = b.warning != null && b.warning !== '' ? Number(b.warning) : null;
 

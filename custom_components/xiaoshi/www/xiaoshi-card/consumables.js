@@ -488,7 +488,7 @@ const ConsumablesBaseMixin = (superClass) => class extends superClass {
         } else {
           unit = '';
         }
-        let friendlyName = attributes.friendly_name || entityId;
+        let friendlyName = attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
         let icon = attributes.icon || 'mdi:help-circle';
         let warningThreshold = undefined;
         let conversion = undefined;
@@ -650,7 +650,7 @@ const ConsumablesBaseMixin = (superClass) => class extends superClass {
       <div class="device-item" @click=${() => this._handleEntityClick(consumablesData)}>
         <div class="device-left">
           <ha-icon class="device-icon ${isWarning ? 'warning' : ''}" icon="${consumablesData.icon}"></ha-icon>
-          <div class="device-name ${isWarning ? 'warning' : ''}">${consumablesData.friendly_name}</div>
+          <div class="device-name ${isWarning ? 'warning' : ''}">${consumablesData.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
         </div>
         <div class="device-value ${isWarning ? 'warning' : ''}">
           ${consumablesData.value}

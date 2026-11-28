@@ -719,7 +719,7 @@ class XiaoshiSwitchCard extends LitElement {
     return html`
       <div id="${cardId}" class="switch-row" style="background: ${bgColor}; position: relative;">
         <div class="switch-name-group">
-          <span class="switch-name" style="color: ${textColor}">${attributes.friendly_name || switchEntity}</span>
+          <span class="switch-name" style="color: ${textColor}">${attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || switchEntity}</span>
         </div>
         <div class="switch-controls">
           ${powerDisplay ? html`
@@ -817,7 +817,7 @@ class XiaoshiSwitchCard extends LitElement {
         const nameSpan = document.createElement('span');
         nameSpan.className = 'switch-name';
         nameSpan.style.color = isDark ? '#FFF' : '#333';
-        nameSpan.textContent = attributes.friendly_name || switchEntity;
+        nameSpan.textContent = attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || switchEntity;
         nameGroup.appendChild(nameSpan);
         
         const controls = document.createElement('div');
@@ -964,7 +964,7 @@ class XiaoshiSwitchCard extends LitElement {
         const entityId = entityHistory[0].entity_id;
         if (!entityId) continue;
         const stateObj = this.hass.states[entityId];
-        const friendlyName = stateObj?.attributes?.friendly_name || entityId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entityId;
         // Filter, sort, and deduplicate consecutive same-state entries
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
@@ -1074,7 +1074,7 @@ class XiaoshiSwitchCard extends LitElement {
         const switchEntity = this._getSwitchEntity(entityPair);
         if (!switchEntity) continue;
         const stateObj = this.hass.states[switchEntity];
-        const name = stateObj?.attributes?.friendly_name || switchEntity;
+        const name = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || switchEntity;
         const chip = this._buildFilterChip(name, switchEntity, chipBg, chipActiveBg, chipActiveColor, isDark);
         chip.addEventListener('click', () => {
           this._handleClick();
@@ -1373,7 +1373,7 @@ class XiaoshiSwitchCard extends LitElement {
         }
       } else {
         const isActive = (label === '全部' && activeEntity === '') || (label !== '全部' && activeEntity !== '');
-        if (isActive && chip.textContent === (activeEntity ? (this.hass?.states[activeEntity]?.attributes?.friendly_name || activeEntity) : '全部')) {
+        if (isActive && chip.textContent === (activeEntity ? (this.hass?.states[activeEntity]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || activeEntity) : '全部')) {
           chip.style.background = activeBg;
           chip.style.color = activeColor;
         } else {

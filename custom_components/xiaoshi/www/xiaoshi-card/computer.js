@@ -1180,7 +1180,7 @@ class XiaoshiComputerCard extends LitElement {
           const isLibreOrFusion = isLibre || isFusion;
           // 标签: IOTLink/融合用 label 实体，LibreHW 从 friendly_name 提取
           const rawLabel = isLibre
-            ? (this.hass.states[m.usage]?.attributes?.friendly_name || '本地磁盘')
+            ? (this.hass.states[m.usage]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '本地磁盘')
             : (this._getEntityStateStr(m.label) || '本地磁盘');
           const label = isLibre ? this._cleanDiskLabel(rawLabel, d.prefix) : rawLabel;
           const driveSuffix = drive.length === 1 ? html` (${drive.toUpperCase()}:)` : html``;
@@ -1690,7 +1690,7 @@ class XiaoshiComputerCard extends LitElement {
     const theme = this._evaluateTheme();
     const fgColor = theme === 'light' ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)';
     const bgColor = theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(50, 50, 50)';
-    const pcName = this.config.computer_display_name || this.config.computer_name || entity?.attributes?.friendly_name || '电脑';
+    const pcName = this.config.computer_display_name || this.config.computer_name || entity?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '电脑';
 
     return html`
       <div class="card" style="width: ${this.width}; background: ${bgColor}; color: ${fgColor};">
@@ -1821,7 +1821,7 @@ class XiaoshiComputerCard extends LitElement {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this.hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));

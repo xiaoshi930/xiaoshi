@@ -215,7 +215,7 @@ async function fetchOfflineDevices(hass, config) {
       if (entity.state === 'unavailable' && !offlineDeviceEntityIds.has(entityReg.entity_id)) {
         offlineEntities.push({
           entity_id: entityReg.entity_id,
-          friendly_name: entity.attributes.friendly_name || entityReg.entity_id,
+          friendly_name: entity.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entityReg.entity_id,
           state: entity.state,
           last_changed: entity.last_changed,
           last_updated: entity.last_updated,
@@ -258,7 +258,7 @@ function fetchUpdateData(hass, config) {
             }
             if (attributes.skipped_version === null && entity.state === 'off') return;
             const updateData = {
-              name: attributes.friendly_name || entity.entity_id.replace('update.', ''),
+              name: attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entity.entity_id.replace('update.', ''),
               current_version: attributes.installed_version,
               latest_version: attributes.latest_version,
               update_type: 'entity_update',
@@ -1565,7 +1565,7 @@ class XiaoshiHaInfoCard extends HaInfoBaseMixin(LitElement) {
 
     return this.config.addon_entities.map(entityConfig => {
       const entity = this.hass.states[entityConfig.entity_id];
-      const name = entityConfig.overrides?.name || entity?.attributes?.friendly_name || entityConfig.entity_id;
+      const name = entityConfig.overrides?.name || entity?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || entityConfig.entity_id;
       const label = entityConfig.overrides?.label || '';
       const rawValue = entity ? entity.state : 'N/A';
       const unit = entity?.attributes?.unit_of_measurement || '';
@@ -1817,7 +1817,7 @@ class XiaoshiHaInfoCard extends HaInfoBaseMixin(LitElement) {
                       <div class="device-item" @click=${() => this._handleEntityClick(entity)}>
                         <div class="device-icon"><ha-icon icon="${entity.icon}"></ha-icon></div>
                         <div class="device-info">
-                          <div class="device-name">${entity.friendly_name}</div>
+                          <div class="device-name">${entity.friendly_name?.trim().replace(/^\S+\s+/, '')}</div>
                           <div class="device-details">
                             ${entity.entity_id}
                             ${entity.platform ? `• ${entity.platform}` : ''}

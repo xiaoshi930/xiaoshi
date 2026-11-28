@@ -1195,7 +1195,7 @@ class XiaoshiMusicCard extends LitElement {
   _getDeviceName(index) {
     const d = this._devices[index];
     if (!d) return '';
-    return d.name || (this._hass?.states[d.xiaomi_miot]?.attributes?.friendly_name) || ('设备' + (index + 1));
+    return d.name || (this._hass?.states[d.xiaomi_miot]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '')) || ('设备' + (index + 1));
   }
 
   // 调用服务
@@ -1686,7 +1686,7 @@ class XiaoshiMusicCard extends LitElement {
         const eId = entityHistory[0].entity_id;
         if (!eId) continue;
         const stateObj = this._hass.states[eId];
-        const friendlyName = stateObj?.attributes?.friendly_name || eId;
+        const friendlyName = stateObj?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || eId;
         const rawEntries = entityHistory
           .filter(entry => entry && entry.last_changed)
           .sort((a, b) => new Date(b.last_changed) - new Date(a.last_changed));
@@ -1721,7 +1721,7 @@ class XiaoshiMusicCard extends LitElement {
     const isDark = theme === 'dark' || theme === 'system';
     const targetEntity = this.xiaomiMiotEntity;
     const ent = this._hass?.states?.[targetEntity];
-    const roomName = ent?.attributes?.friendly_name || targetEntity || '音乐播放器';
+    const roomName = ent?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || targetEntity || '音乐播放器';
     const textColor = isDark ? '#fff' : '#333';
     const bgColor = isDark ? '#2c2c2c' : '#fff';
     const borderColor = isDark ? '#aaa' : '#888';
@@ -2143,7 +2143,7 @@ class XiaoshiMusicCard extends LitElement {
 
     const cardConfig = {
       entity: entityId,
-      name: this._hass?.states[entityId]?.attributes?.friendly_name || 'miot集成播放控制',
+      name: this._hass?.states[entityId]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || 'miot集成播放控制',
       conversation_page_days: 7,
       conversation_max_height: '500px',
       conversation_width: '95%',
@@ -2449,7 +2449,7 @@ class XiaoshiMusicCard extends LitElement {
       const autoEntity = this.xiaomiMiotEntity;
       if (!autoEntity) return null;
       return {
-        name: this._hass?.states[autoEntity]?.attributes?.friendly_name || '小爱音箱',
+        name: this._hass?.states[autoEntity]?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '') || '小爱音箱',
         mediaEntity: autoEntity,
         width: '420px',
         coverAnimation: true,
@@ -6201,7 +6201,7 @@ class XiaoshiMusicCard extends LitElement {
       <div class="device-list">
         ${this._devices.map((d, i) => {
           const devState = this._hass?.states[d.xiaomi_miot];
-          const devName = d.name || (devState?.attributes?.friendly_name) || ('设备' + (i + 1));
+          const devName = d.name || (devState?.attributes?.friendly_name?.trim().replace(/^\S+\s+/, '')) || ('设备' + (i + 1));
           const rawState = (devState?.state || '').trim();
           const devText = rawState === 'playing' ? '播放' : rawState === 'paused' ? '暂停' : (rawState === 'idle' || rawState === 'on') ? '待机' : rawState === 'off' ? '关闭' : '离线';
           return html`
@@ -6222,7 +6222,7 @@ class XiaoshiMusicCard extends LitElement {
   _renderSidebarButtons(themeColors) {
     return html`
       ${this._renderSidebarButton(themeColors, 'mdi:magnify', '小米语音', '小米语音对话记录', '未配置 conversation', this.conversationEntity, () => { this._handleClick(); if (!this.conversationEntity) { this._showToast('请先配置小米语音实体 conversation', 'warning'); return; } this.showXiaoaiConversation(this.shadowRoot?.querySelector('.sidebar-btn[title*="语音对话"]')); })}
-      ${this._renderSidebarButton(themeColors, 'mdi:radio', '小米电台', this.sidebarRadioEntity ? (this._hass?.states[this.sidebarRadioEntity]?.attributes.friendly_name || '小米电台') : '未配置 play_radio', '未配置 play_radio', this.sidebarRadioEntity, this.handleSidebarRadioPress)}
+      ${this._renderSidebarButton(themeColors, 'mdi:radio', '小米电台', this.sidebarRadioEntity ? (this._hass?.states[this.sidebarRadioEntity]?.attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || '小米电台') : '未配置 play_radio', '未配置 play_radio', this.sidebarRadioEntity, this.handleSidebarRadioPress)}
       ${this._renderSidebarButton(themeColors, 'mdi:speaker-multiple', '本地音乐', '本地音乐 — 播放列表与后台播放控制', '未配置 local_music_path', this._config?.local_music_path, () => { this._handleClick(); if (!this._config?.local_music_path) { this._showToast('请先配置本地音乐路径 local_music_path', 'warning'); return; } this.showLocalMusicPopup(null, this.shadowRoot?.querySelector('.sidebar-btn[title*="本地音乐"]')); })}
       ${this._renderSidebarButton(themeColors, 'mdi:playlist-star', 'MA音乐', 'MA 播放列表', '未配置 ma_playlists', this.maPlaylistsConfig, () => { if (!this.maPlaylistsConfig) { this._showToast('请先配置MA歌单 ma_playlists', 'warning'); return; } this.handleMaPlaylistsToggle(); })}
       ${(() => { const fav = this._getFavoritePlaylist(); return this._renderSidebarButton(themeColors, 'mdi:heart', '我喜欢', '我喜欢', '未配置 ma_favorite_playlist', fav, () => { this._handleClick(); if (!fav) { this._showToast('请在编辑器配置 ma_favorite_playlist', 'warning'); return; } this.handleFavoriteToggle(fav); }); })()}
