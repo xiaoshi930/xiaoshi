@@ -236,6 +236,18 @@ async function fetchOfflineDevices(hass, config) {
   }
 }
 
+// 解析更新实体名称：完整保留名称，只去掉结尾多余的“更新”
+// “青龙面板 for HA 更新” -> “青龙面板 for HA”
+// “Music Assistant 更新” -> “Music Assistant”
+// “更新提示”（本身不是后缀）保持不变
+function resolveUpdateName(attributes, entityId) {
+  const fallback = entityId.replace('update.', '');
+  const raw = (attributes?.friendly_name || attributes?.title || '').trim();
+  if (!raw) return fallback;
+  const stripped = raw.replace(/\s+更新$/, '').trim();
+  return stripped || raw;
+}
+
 function fetchUpdateData(hass, config) {
   if (!hass) return { haUpdates: [], otherUpdates: [] };
 
@@ -258,7 +270,7 @@ function fetchUpdateData(hass, config) {
             }
             if (attributes.skipped_version === null && entity.state === 'off') return;
             const updateData = {
-              name: attributes.friendly_name?.trim().replace(/^\S+\s+/, '') || entity.entity_id.replace('update.', ''),
+              name: resolveUpdateName(attributes, entity.entity_id),
               current_version: attributes.installed_version,
               latest_version: attributes.latest_version,
               update_type: 'entity_update',
