@@ -10,7 +10,6 @@ import('./xiaoshi/popup-card.js')
 import('./xiaoshi-card/ha-info.js');
 import('./xiaoshi-card/todo.js');
 import('./xiaoshi-card/todo-kuaidi.js');
-import('./xiaoshi-card/todo-kuaidi.js');
 import('./xiaoshi-card/chart.js');
 import('./xiaoshi-card/balance.js');
 import('./xiaoshi-card/consumables.js');
