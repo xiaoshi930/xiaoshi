@@ -630,20 +630,23 @@ class XiaoshiSwitchCard extends LitElement {
 
     // Calculate total power
     let totalPower = 0;
+    let hasPowerSensor = false;
     (this.config.entities || []).forEach(entityPair => {
       const switchEntity = this._getSwitchEntity(entityPair);
       const sensorEntity = this._getPowerSensor(entityPair);
-      if (this.hass?.states[switchEntity]?.state === 'on' && sensorEntity) {
-        const powerState = this.hass?.states[sensorEntity];
-        if (powerState && !isNaN(powerState.state)) {
-          totalPower += parseFloat(powerState.state);
-        }
+      if (!sensorEntity) return;
+      const powerState = this.hass?.states[sensorEntity];
+      if (!powerState || powerState.state === '' || isNaN(powerState.state)) return;
+      hasPowerSensor = true;
+      if (this.hass?.states[switchEntity]?.state === 'on') {
+        totalPower += parseFloat(powerState.state);
       }
     });
     // Add room-level total power sensor
-    if (this.config.total_power && this.hass?.states[this.config.total_power]) {
-      const tpState = this.hass.states[this.config.total_power];
-      if (tpState && !isNaN(tpState.state)) {
+    if (this.config.total_power) {
+      const tpState = this.hass?.states[this.config.total_power];
+      if (tpState && tpState.state !== '' && !isNaN(tpState.state)) {
+        hasPowerSensor = true;
         totalPower += parseFloat(tpState.state);
       }
     }
@@ -655,7 +658,7 @@ class XiaoshiSwitchCard extends LitElement {
             <span class="status-dot" style="background: ${dotColor}"></span>
             ${this.config.room_name || '插座'}
           </span>
-          ${onCount > 0 ? html`<span style="font-size:0.85rem;font-weight:500;color:${textColor};background:${isDark?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.06)'};padding:2px 8px;border-radius:6px;margin-right:4px;display:flex;align-items:center;gap:3px;"><ha-icon icon="mdi:flash" style="--mdc-icon-size:14px;"></ha-icon>${totalPower.toFixed(1)}W</span>` : ''}
+          ${onCount > 0 && hasPowerSensor ? html`<span style="font-size:0.85rem;font-weight:500;color:${textColor};background:${isDark?'rgba(255,255,255,0.1)':'rgba(0,0,0,0.06)'};padding:2px 8px;border-radius:6px;margin-right:4px;display:flex;align-items:center;gap:3px;"><ha-icon icon="mdi:flash" style="--mdc-icon-size:14px;"></ha-icon>${totalPower.toFixed(1)}W</span>` : ''}
           <span class="switch-count" style="color: ${textColor}; background: ${countBg}">${onCount}</span>
         </div>
         <div class="card-header-buttons">
@@ -709,7 +712,7 @@ class XiaoshiSwitchCard extends LitElement {
     let powerDisplay = '';
     if (sensorEntity) {
       const powerState = this.hass.states[sensorEntity];
-      if (powerState && !isNaN(powerState.state)) {
+      if (powerState && powerState.state !== '' && !isNaN(powerState.state)) {
         const powerVal = parseFloat(powerState.state);
         const unit = powerState.attributes?.unit_of_measurement || 'W';
         powerDisplay = `${powerVal.toFixed(1)}${unit}`;
@@ -726,7 +729,7 @@ class XiaoshiSwitchCard extends LitElement {
             <span class="power-value-display" style="color: ${isActive ? '#c8191d' : (isDark ? '#aaa' : '#888')}; background: ${isActive ? 'rgba(200,25,29,0.1)' : (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)')};">
               <ha-icon icon="mdi:flash" style="--mdc-icon-size:14px;"></ha-icon>${powerDisplay}
             </span>
-          ` : html`<div></div>`}
+          ` : ''}
         </div>
         <div class="lock-button ${isUnlocked ? 'unlocked' : ''}" 
              @click=${() => this._unlockControls(cardId)}>
@@ -800,7 +803,7 @@ class XiaoshiSwitchCard extends LitElement {
         let powerDisplay = '';
         if (sensorEntity) {
           const powerState = this.hass.states[sensorEntity];
-          if (powerState && !isNaN(powerState.state)) {
+          if (powerState && powerState.state !== '' && !isNaN(powerState.state)) {
             const powerVal = parseFloat(powerState.state);
             const unit = powerState.attributes?.unit_of_measurement || 'W';
             powerDisplay = `${powerVal.toFixed(1)}${unit}`;
